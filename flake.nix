@@ -30,7 +30,7 @@
       ];
 
       perSystem =
-        { pkgs, system, ... }:
+        { system, ... }:
         let
           pkgs = import nixpkgs {
             inherit system;
@@ -122,7 +122,7 @@
 
       flake = {
         formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixpkgs-fmt;
-        overlays.default = final: prev: {
+        overlays.default = final: _prev: {
           leftwm = self.packages.${final.stdenv.hostPlatform.system}.leftwm;
         };
 
